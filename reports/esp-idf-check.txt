@@ -1,0 +1,109 @@
+ESP-IDF 5.4.0. Время в секундах от начала каждого теста, затем номер USB-порта (0 или 1).
+
+1. Физические кнопки на обоих стендах
+0.781 0 [START] id=3637366600 boot=12 ESP-NOW channel=6
+0.791 1 [START] id=3394090644 boot=15 ESP-NOW channel=6
+0.983 1 [LIVE] id=3637366600 boot=12
+1.023 0 [LIVE] id=3394090644 boot=15
+5.857 0 [BUTTON] mask=1 BLUE
+5.989 0 [LED] local BLUE v=1 author=3637366600 epoch=12 localUs=5516433
+6.009 1 [LED] remote BLUE v=1 author=3637366600 epoch=12 localUs=5521524
+6.819 0 [BUTTON] mask=2 GREEN
+6.954 0 [LED] local GREEN v=2 author=3637366600 epoch=12 localUs=6476793
+6.954 1 [LED] remote GREEN v=2 author=3637366600 epoch=12 localUs=6470780
+7.408 0 [BUTTON] mask=4 RED
+7.532 0 [LED] local RED v=3 author=3637366600 epoch=12 localUs=7058776
+7.532 1 [LED] remote RED v=3 author=3637366600 epoch=12 localUs=7051780
+8.093 0 [BUTTON] mask=8 OFF
+8.229 0 [LED] local OFF v=4 author=3637366600 epoch=12 localUs=7751420
+8.229 1 [LED] remote OFF v=4 author=3637366600 epoch=12 localUs=7744469
+18.235 1 [BUTTON] mask=1 BLUE
+18.360 1 [LED] local BLUE v=5 author=3394090644 epoch=15 localUs=17876152
+18.391 0 [LED] remote BLUE v=5 author=3394090644 epoch=15 localUs=17915172
+18.805 1 [BUTTON] mask=2 GREEN
+18.938 1 [LED] local GREEN v=6 author=3394090644 epoch=15 localUs=18453724
+18.948 0 [LED] remote GREEN v=6 author=3394090644 epoch=15 localUs=18472761
+19.512 1 [BUTTON] mask=4 RED
+19.637 1 [LED] local RED v=7 author=3394090644 epoch=15 localUs=19152896
+19.647 0 [LED] remote RED v=7 author=3394090644 epoch=15 localUs=19170893
+20.352 1 [BUTTON] mask=8 OFF
+20.487 0 [LED] remote OFF v=8 author=3394090644 epoch=15 localUs=20017396
+20.487 1 [LED] local OFF v=8 author=3394090644 epoch=15 localUs=19999371
+28.621 1 [BUTTON] mask=1 BLUE
+28.747 0 [LED] remote BLUE v=9 author=3394090644 epoch=15 localUs=28281079
+28.747 1 [LED] local BLUE v=9 author=3394090644 epoch=15 localUs=28266067
+29.487 1 [BUTTON] mask=2 GREEN
+29.612 0 [LED] remote GREEN v=10 author=3394090644 epoch=15 localUs=29147063
+29.612 1 [LED] local GREEN v=10 author=3394090644 epoch=15 localUs=29130055
+30.184 1 [BUTTON] mask=4 RED
+30.305 0 [LED] remote RED v=11 author=3394090644 epoch=15 localUs=29839059
+30.305 1 [LED] local RED v=11 author=3394090644 epoch=15 localUs=29825051
+30.812 1 [BUTTON] mask=8 OFF
+30.936 1 [LED] local OFF v=12 author=3394090644 epoch=15 localUs=30457035
+30.946 0 [LED] remote OFF v=12 author=3394090644 epoch=15 localUs=30473035
+
+2. Команды UART, показания, отключение USB1 через линию сброса и возврат
+0.772 0 [START] id=3637366600 boot=11 ESP-NOW channel=6
+0.782 1 [START] id=3394090644 boot=13 ESP-NOW channel=6
+0.975 0 [NET] self=3637366600 LED=OFF light=1724 live=0 volume=100%
+0.975 1 [LIVE] id=3637366600 boot=11
+1.028 0 [LIVE] id=3394090644 boot=13
+1.028 1 [NET] self=3394090644 LED=OFF light=1730 live=1 volume=89%
+1.028 1 id=3637366600 light=1724 age=49 ms
+1.966 0 [NET] self=3637366600 LED=OFF light=1733 live=1 volume=100%
+1.977 0 id=3394090644 light=1730 age=937 ms
+2.027 1 [NET] self=3394090644 LED=OFF light=1742 live=1 volume=89%
+2.027 1 id=3637366600 light=1733 age=42 ms
+2.109 0 [LED] local BLUE v=1 author=3637366600 epoch=11 localUs=1635513
+2.109 1 [LED] remote BLUE v=1 author=3637366600 epoch=11 localUs=1620405
+3.209 0 [NET] self=3637366600 LED=BLUE light=1747 live=1 volume=100%
+3.209 0 id=3394090644 light=1742 age=931 ms
+3.209 1 [NET] self=3394090644 LED=BLUE light=1753 live=1 volume=89%
+3.209 1 id=3637366600 light=1747 age=50 ms
+3.348 1 [LED] local GREEN v=2 author=3394090644 epoch=13 localUs=2859788
+3.359 0 [LED] remote GREEN v=2 author=3394090644 epoch=13 localUs=2889789
+4.459 0 [NET] self=3637366600 LED=GREEN light=1626 live=1 volume=100%
+4.459 0 id=3394090644 light=1753 age=732 ms
+4.459 1 [NET] self=3394090644 LED=GREEN light=1728 live=1 volume=89%
+4.459 1 id=3637366600 light=1626 age=46 ms
+4.601 0 [LED] local RED v=3 author=3637366600 epoch=11 localUs=4126887
+4.601 1 [LED] remote RED v=3 author=3637366600 epoch=11 localUs=4114817
+5.701 0 [NET] self=3637366600 LED=RED light=1713 live=1 volume=100%
+5.701 0 id=3394090644 light=1728 age=936 ms
+5.701 1 [NET] self=3394090644 LED=RED light=1745 live=1 volume=89%
+5.701 1 id=3637366600 light=1713 age=49 ms
+5.832 1 [LED] local OFF v=4 author=3394090644 epoch=13 localUs=5351483
+5.843 0 [LED] remote OFF v=4 author=3394090644 epoch=13 localUs=5371524
+6.943 0 [NET] self=3637366600 LED=OFF light=1712 live=1 volume=100%
+6.943 0 id=3394090644 light=1745 age=250 ms
+6.943 1 [NET] self=3394090644 LED=OFF light=1453 live=1 volume=89%
+6.943 1 id=3637366600 light=1712 age=50 ms
+6.974 0 [NET] self=3637366600 LED=OFF light=1735 live=1 volume=100%
+6.974 0 id=3394090644 light=1453 age=939 ms
+7.964 0 [NET] self=3637366600 LED=OFF light=1734 live=1 volume=100%
+7.974 0 id=3394090644 light=1453 age=1939 ms
+8.973 0 [NET] self=3637366600 LED=OFF light=1737 live=1 volume=100%
+8.973 0 id=3394090644 light=1453 age=2939 ms
+9.966 0 [NET] self=3637366600 LED=OFF light=1733 live=1 volume=100%
+9.976 0 id=3394090644 light=1453 age=3939 ms
+10.969 0 [NET] self=3637366600 LED=OFF light=1734 live=1 volume=100%
+10.969 0 id=3394090644 light=1453 age=4939 ms
+11.970 0 [NET] self=3637366600 LED=OFF light=1735 live=1 volume=100%
+11.970 0 id=3394090644 light=1453 age=5939 ms
+12.963 0 [STALE] id=3394090644
+12.973 0 [NET] self=3637366600 LED=OFF light=1733 live=0 volume=100%
+12.983 0 [LED] local BLUE v=5 author=3637366600 epoch=11 localUs=12512458
+13.773 1 [START] id=3394090644 boot=14 ESP-NOW channel=6
+13.968 0 [NET] self=3637366600 LED=BLUE light=1776 live=0 volume=100%
+13.978 1 [LIVE] id=3637366600 boot=11
+13.988 1 [LED] remote BLUE v=5 author=3637366600 epoch=11 localUs=517842
+14.008 0 [LIVE] id=3394090644 boot=14
+14.008 1 [NET] self=3394090644 LED=BLUE light=1747 live=1 volume=89%
+14.008 1 id=3637366600 light=1776 age=24 ms
+14.966 0 [NET] self=3637366600 LED=BLUE light=1776 live=1 volume=100%
+14.966 0 id=3394090644 light=1747 age=954 ms
+15.007 1 [NET] self=3394090644 LED=BLUE light=1758 live=1 volume=89%
+15.008 1 id=3637366600 light=1776 age=30 ms
+15.100 1 [LED] local OFF v=6 author=3394090644 epoch=14 localUs=1633335
+15.120 0 [LED] remote OFF v=6 author=3394090644 epoch=14 localUs=14655366
+PASS

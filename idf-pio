@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# ESP-IDF требует каталог сборки без пробелов. Исходники остаются в IOT.
+set -euo pipefail
+project_dir=$(cd -- "$(dirname -- "$0")" && pwd)
+project_key=$(printf '%s' "$project_dir" | sha256sum | cut -c1-16)
+work_dir="${XDG_CACHE_HOME:-$HOME/.cache}/esp32-mesh/$project_key"
+if [[ "$work_dir" =~ [[:space:]] ]]; then
+    work_dir="/tmp/esp32-mesh-$(id -u)-$project_key"
+fi
+mkdir -p -- "$work_dir"
+exec 9>"$work_dir/.build.lock"
+flock 9
+cd -- "$project_dir"
+rsync -a --delete src include examples audio "$work_dir/"
+rsync -a platformio.ini CMakeLists.txt sdkconfig.defaults "$work_dir/"
+pio="$project_dir/.pio-venv/bin/pio"
+if [[ ! -x "$pio" ]]; then pio=$(command -v pio); fi
+cd -- "$work_dir"
+exec "$pio" "$@"

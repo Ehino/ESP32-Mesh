@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1018">
+<title>MeshLab · Пульт</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:28px 20px;max-width:490px;color:#f2f6ff;background:#0b1018;font:16px system-ui,sans-serif}
+header,footer,button{display:flex;align-items:center;justify-content:space-between}
+strong{font-size:23px;letter-spacing:-1px}strong span{color:#58e5c3}
+#status{color:#58e5c3;font-size:14px}
+section{margin:24px 0;border:1px solid #293747;border-radius:26px;background:radial-gradient(ellipse at 50% 38%,var(--halo,#192434),transparent 68%),#131a24;text-align:center;padding:40px 0 24px}
+#lamp{width:76px;height:76px;background:var(--led,#273140);box-shadow:0 0 44px var(--halo);border-radius:50%;margin:auto;transition:.2s}
+h1{font-size:26px;margin:24px 0 5px}
+small,footer{color:#a6b5c9;font-size:14px}
+button{cursor:pointer;width:100%;border:1px solid var(--c);color:white;background:#141e2d;border-radius:18px;font:600 19px system-ui;padding:19px;margin-bottom:13px;gap:15px;touch-action:manipulation}
+button:before{content:"";width:19px;height:19px;border-radius:50%;background:var(--c)}
+button[aria-pressed=true]{background:linear-gradient(95deg,var(--shade),#131b27);outline:1px solid var(--c)}
+button:disabled{opacity:.5}
+button:active{transform:scale(.98)}
+kbd{margin-left:auto;font:14px monospace;color:var(--c)}
+footer{margin-top:26px}
+</style>
+<header><strong>Mesh<span>Lab</span></strong><div id="status" role="status">Подключение…</div></header>
+<section><div id="lamp"></div><h1>Пульт сети</h1><small id="count">Ожидание данных</small></section>
+<button disabled data-color="BLUE" style="--c:#609eff;--shade:#203e69">Синий<kbd>B1</kbd></button>
+<button disabled data-color="GREEN" style="--c:#4ce39d;--shade:#164a39">Зелёный<kbd>B2</kbd></button>
+<button disabled data-color="RED" style="--c:#ff656f;--shade:#652734">Красный<kbd>B3</kbd></button>
+<button disabled data-color="OFF" style="--c:#9baac1;--shade:#30394a">Выключить<kbd>B4</kbd></button>
+<footer><span id="wifi">ESP32</span><span>ESP-NOW</span></footer>
+<script>
+const buttons = [...document.querySelectorAll('button')]
+const statusText = document.querySelector('#status')
+let pending = Promise.resolve()
+async function refresh(key) {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 3000)
+  try {
+    if (key) {
+      statusText.textContent = 'Отправка…'
+      const sent = await fetch('/key', {
+        method:'POST', headers:{'X-Mesh':'1'}, body:key, signal:controller.signal
+      })
+      if (!sent.ok) throw Error()
+      await new Promise(resolve => setTimeout(resolve, 200))
+    }
+    const response = await fetch('/state', {cache:'no-store',signal:controller.signal})
+    const state = await response.json()
+    for (const button of buttons) {
+      const active = button.dataset.color === state.color
+      button.disabled = false
+      button.setAttribute('aria-pressed', active)
+      if (active) {
+        document.querySelector('h1').textContent = state.color === 'OFF' ? 'Свет выключен' : button.firstChild.data
+        const style = document.body.style
+        style.setProperty('--led', state.color === 'OFF' ? '#30394a' : button.style.getPropertyValue('--c'))
+        style.setProperty('--halo',button.style.getPropertyValue('--shade'))
+      }
+    }
+    document.querySelector('#wifi').textContent = state.wifi
+    document.querySelector('#count').textContent = 'Узлов в сети: ' + state.nodes
+    statusText.textContent = '● В сети'
+  } catch {
+    statusText.textContent = key ? 'Проверь команду' : 'Нет связи'
+    document.querySelector('#count').textContent = 'Повторное подключение…'
+    buttons.forEach(button => button.disabled = true)
+  } finally {
+    clearTimeout(timer)
+  }
+}
+function request(key) {
+  pending = pending.then(() => refresh(key))
+}
+buttons.forEach((button,i) => button.onclick = () => request(String(i+1)))
+async function poll() {
+  request()
+  await pending
+  setTimeout(poll, 1200)
+}
+poll()
+</script>
+</html>

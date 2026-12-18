@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Запуск из корня проекта. Прошиваем только один явно выбранный порт.
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+if [[ ${1:-} == --help ]]; then
+    echo "Использование: ./flash [--list | /dev/ttyUSB0]"
+    exit 0
+fi
+if (( $# > 1 )); then echo "Укажите один порт."; exit 1; fi
+shopt -s nullglob
+ports=(/dev/ttyUSB* /dev/ttyACM*)
+if (( ${#ports[@]} == 0 )); then
+    echo "Порты не найдены. Подключите стенд USB-кабелем с передачей данных."
+    exit 1
+fi
+if [[ ${1:-} == --list ]]; then
+    printf '%s\n' "${ports[@]}"
+    exit 0
+fi
+if (( $# == 0 )); then
+    PS3="Номер нужного порта (Ctrl+C для отмены): "
+    select port in "${ports[@]}"; do
+        [[ -n "$port" ]] && break
+    done
+else
+    port="$1"
+fi
+if [[ ! ${port:-} =~ ^/dev/tty(USB|ACM)[0-9]+$ || ! -c "$port" ]]; then
+    echo "Неизвестный порт. Посмотрите ./flash --list"; exit 1
+fi
+if [[ ! -r "$port" || ! -w "$port" ]]; then
+    echo "Для доступа к этому порту выполните в терминале:"
+    printf 'sudo setfacl -m u:%q:rw %q\n' "$(id -un)" "$port"
+    echo "Затем повторите ./flash $port"
+    exit 1
+fi
+echo "Будет заменена программа на $port. Остальные платы останутся без изменений."
+read -r -p 'Прошить? [д/N] ' answer
+case "$answer" in
+    д|Д|да|y|Y) exec ./idf-pio run -e mesh -t upload --upload-port "$port" ;;
+    *) echo "Отменено." ;;
+esac

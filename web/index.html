@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeshLab · ESP32</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<header><nav><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 25L17 6L30 25H6L23 18M17 6L23 18L30 25"/><g fill="#10161f"><circle cx="6" cy="25" r="4"/><circle cx="17" cy="6" r="4"/><circle cx="30" cy="25" r="4"/><circle cx="23" cy="18" r="3"/></g></svg>MeshLab</div><span class="tag">ESP32</span><div class="spacer"></div><span id="mode"></span><button id="usb"><span data-icon="usb"></span><span id="port">Подключить</span>⌄</button></nav></header>
+<main>
+<div class="title"><h1>Панель сети</h1><div class="spacer"></div><span class="time" data-icon="clock"></span><time></time></div>
+<div id="warning" role="status" hidden></div>
+<div class="grid">
+<section class="map"><h2><span data-icon="mesh"></span>Карта сети <small id="count"></small></h2>
+<div id="boards"></div>
+<footer><span id="radio"></span><span>Канал 6</span><span class="spacer"></span><span id="link"></span></footer></section>
+<section class="controls"><h2><span data-icon="bulb"></span>Управление светом</h2>
+<div id="keys"></div></section>
+<section class="chart"><h2><span data-icon="sun"></span>Освещённость <select id="range" aria-label="Интервал графика"><option value="60">1 мин</option><option value="300">5 мин</option><option value="900">15 мин</option></select></h2>
+<div id="legend"></div><canvas aria-label="История показаний АЦП"></canvas></section>
+<section class="log"><h2><span data-icon="log"></span>Журнал событий <button id="clear" title="Очистить журнал" aria-label="Очистить журнал" data-icon="trash"></button></h2><div id="events"></div></section>
+</div>
+</main>
+<dialog><form method="dialog"><button class="close" aria-label="Закрыть">×</button></form><h2>Подключение по USB</h2><p>Выбери один стенд. Остальные узлы появятся по радиосвязи. Закрой монитор порта перед подключением.</p><div id="ports"></div><p id="error"></p><button id="demo">Деморежим без плат</button></dialog>
+<script src="/app.js"></script>
+</html>

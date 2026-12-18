@@ -1,0 +1,11 @@
+.pio/
+.pio-venv/
+.vscode/
+*.log
+compile_commands.json
+sdkconfig.mesh
+sdkconfig.hardware_test
+*.d
+
+/include/WifiLocal.h
+__pycache__/
